@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Asignar Tarea</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/rfc.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+
+    <h1>Asignar Tarea</h1>
+
+    <form th:action="@{/tareas/guardar}"
+          th:object="${tarea}"
+          method="post">
+
+        <!-- AREA -->
+
+        <label>Área</label>
+
+        <select th:field="*{area}" required>
+
+            <option value="">
+                Seleccione
+            </option>
+
+            <option th:each="a : ${areas}"
+                    th:value="${a.id}"
+                    th:text="${a.nombre}">
+            </option>
+
+        </select>
+
+        <!-- TIPO -->
+
+        <label>Tipo Tarea</label>
+
+        <select th:field="*{tipoTarea}" required>
+
+            <option value="">
+                Seleccione
+            </option>
+
+            <option th:each="t : ${tipos}"
+                    th:value="${t.id}"
+                    th:text="${t.nombre}">
+            </option>
+
+        </select>
+
+        <!-- DESCRIPCION -->
+
+        <label>Descripción</label>
+
+        <textarea th:field="*{descripcion}"
+                rows="6">
+        </textarea>
+
+        <button type="submit">
+
+            Guardar Tarea
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

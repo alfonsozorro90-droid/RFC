@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Mis RFC</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/rfc.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+
+    <h1>Mis RFC</h1>
+
+    <div class="cards">
+
+        <!-- CARD RFC -->
+        <div class="card"
+             th:each="r : ${rfcs}">
+
+            <!-- BOTONES -->
+            <div class="acciones">
+
+                <a th:href="@{/rfc/eliminar/{id}(id=${r.id})}"
+                   class="btn-rechazar">
+
+                    Eliminar RFC
+                </a>
+
+            </div>
+
+            <details>
+
+                <summary>
+
+                    <!-- AREA -->
+                    <h2 th:text="${r.area != null ? r.area.nombre : 'Sin área'}">
+</h2>
+
+                    <!-- TIPO -->
+                    <p>
+
+                        <strong>Tipo Cambio:</strong>
+
+                        <span th:text="${r.tipoCambio != null ? r.tipoCambio.nombre : 'Sin tipo'}">
+                    </span>
+
+                    </p>
+
+                    <!-- DESCRIPCION -->
+                    <p>
+
+                        <strong>Descripción:</strong>
+
+                        <span th:text="${r.descripcion}">
+                        </span>
+
+                    </p>
+
+                    <!-- ESTADO -->
+                    <p>
+
+                        <strong>Estado:</strong>
+
+                        <span th:text="${r.estado != null ? r.estado : 'Sin estado'}"
+                              class="estado">
+                        </span>
+
+                    </p>
+
+                </summary>
+
+                <!-- DETALLE -->
+                <div class="detalle-rfc">
+
+                    <!-- JUSTIFICACION -->
+                    <p>
+
+                        <strong>Justificación:</strong>
+
+                        <span th:text="${r.justificacion}">
+                        </span>
+
+                    </p>
+
+                    <!-- PROCESOS -->
+                    <h3>Procesos Afectados</h3>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Proceso</th>
+                                <th>Afectación</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="p : ${r.procesos}">
+
+                                <td th:text="${p.area.nombre}">
+                                </td>
+
+                                <td th:text="${p.afectacion}">
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <!-- ACTIVOS -->
+                    <h3>Activos Afectados</h3>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Activo</th>
+                                <th>Detalle</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="a : ${r.activos}">
+
+                                <td th:text="${a.tipoActivo.nombre}">
+                                </td>
+
+                                <td th:text="${a.activo}">
+                                </td>
+
+                                <td th:text="${a.detalleAfectacion}">
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

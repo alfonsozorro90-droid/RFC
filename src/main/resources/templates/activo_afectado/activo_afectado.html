@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Activo Afectado</title>
+
+    <link rel="stylesheet"
+        th:href="@{/css/rfc.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Activo Afectado</h1>
+
+    <form th:action="@{/activo-afectado/guardar}"
+        th:object="${activo}"
+        method="post">
+
+        <!-- TIPO ACTIVO -->
+
+        <label>Tipo Activo</label>
+
+        <select th:field="*{tipoActivo}" required>
+
+            <option value="">
+                Seleccione
+            </option>
+
+            <option
+                th:each="t : ${tiposActivos}"
+                th:value="${t.id}"
+                th:text="${t.nombre}">
+            </option>
+
+        </select>
+
+        <!-- ACTIVO -->
+
+        <label>Activo</label>
+
+        <input type="text"
+            th:field="*{activo}">
+
+        <!-- DETALLE -->
+
+        <label>Detalle Afectación</label>
+
+        <textarea
+            th:field="*{detalleAfectacion}"
+            rows="5">
+        </textarea>
+
+        <button type="submit">
+            Guardar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Responder Tarea</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/rfc.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+
+    <h1>Responder Tarea</h1>
+
+    <!-- INFO TAREA -->
+
+    <div class="card">
+
+        <h2 th:text="${tarea.area != null ? tarea.area.nombre : 'Sin área'}">
+        </h2>
+
+        <p>
+            <strong>Tipo:</strong>
+
+            <span th:text="${tarea.tipoTarea != null ? tarea.tipoTarea.nombre : 'Sin tipo'}">
+            </span>
+        </p>
+
+        <p>
+            <strong>Descripción:</strong>
+
+            <span th:text="${tarea.descripcion}">
+            </span>
+        </p>
+
+    </div>
+
+    <!-- FORM RESPUESTA -->
+
+    <form th:action="@{/tareas/responder/guardar}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <!-- ID TAREA -->
+        <input type="hidden"
+               name="tareaId"
+               th:value="${tarea.id}">
+
+        <!-- RESPUESTA -->
+        <label>Descripción Respuesta</label>
+
+        <textarea name="descripcionRespuesta"
+                  rows="6"
+                  required>
+        </textarea>
+
+        <!-- FOTO -->
+        <label>Subir Imagen</label>
+
+        <input type="file"
+               name="foto">
+
+        <button type="submit">
+            Enviar Respuesta
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

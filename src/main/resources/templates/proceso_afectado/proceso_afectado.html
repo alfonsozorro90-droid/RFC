@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Proceso Afectado</title>
+</head>
+
+<body>
+
+<h1>Proceso Afectado</h1>
+
+<form th:action="@{/proceso-afectado/guardar}"
+      th:object="${proceso}"
+      method="post">
+
+    <label>Área</label>
+
+    <select th:field="*{area}">
+        <option th:each="a : ${areas}"
+                th:value="${a.id}"
+                th:text="${a.nombre}">
+        </option>
+    </select>
+
+    <label>Afectación</label>
+
+    <textarea th:field="*{afectacion}"></textarea>
+
+    <button type="submit">
+        Guardar
+    </button>
+
+</form>
+
+</body>
+</html>

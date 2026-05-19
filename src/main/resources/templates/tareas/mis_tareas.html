@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Tareas</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/rfc.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+
+    <h1>Tareas</h1>
+
+    <div class="cards">
+
+        <div class="card"
+             th:each="t : ${tareas}">
+
+            <h2 th:text="${t.area != null ? t.area.nombre : 'Sin área'}">
+            </h2>
+
+            <p>
+
+                <strong>Tipo:</strong>
+
+                <span th:text="${t.tipoTarea != null ? t.tipoTarea.nombre : 'Sin tipo'}">
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>Descripción:</strong>
+
+                <span th:text="${t.descripcion}">
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>Estado:</strong>
+
+                <span th:text="${t.estado}"
+                    class="estado">
+                </span>
+
+            </p>
+
+            <div class="acciones">
+
+                <a th:href="@{/tareas/responder/{id}(id=${t.id})}"
+                class="btn-aprobar">
+
+                    Responder
+                </a>
+                <a th:href="@{/tareas/{id}/respuestas(id=${t.id})}"
+            class="btn-mini">
+
+    Ver Respuestas
+</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

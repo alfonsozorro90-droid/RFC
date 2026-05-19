@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Respuestas Tarea</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/rfc.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+
+    <h1>Respuestas de la Tarea</h1>
+
+    <!-- INFO TAREA -->
+
+    <div class="card">
+
+        <h2 th:text="${tarea.area.nombre}">
+        </h2>
+
+        <p>
+
+            <strong>Tipo:</strong>
+
+            <span th:text="${tarea.tipoTarea.nombre}">
+            </span>
+
+        </p>
+
+        <p>
+
+            <strong>Estado:</strong>
+
+            <span th:text="${tarea.estado}"
+                  class="estado">
+            </span>
+
+        </p>
+
+    </div>
+
+    <!-- RESPUESTAS -->
+
+    <div class="cards">
+
+        <div class="card"
+             th:each="r : ${respuestas}">
+
+            <p>
+
+                <strong>Fecha:</strong>
+
+                <span th:text="${r.fechaRespuesta}">
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>Respuesta:</strong>
+
+                <span th:text="${r.descripcionRespuesta}">
+                </span>
+
+            </p>
+
+            <!-- IMAGEN -->
+
+            <div th:if="${r.rutaImagen != null}">
+
+                <img th:src="@{'/' + ${r.rutaImagen}}"
+                    width="300">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

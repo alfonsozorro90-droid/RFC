@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Mis RFC</title>
+
+    <link rel="stylesheet"
+        th:href="@{/css/rfc.css}">
+
+</head>
+
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<div class="container">
+
+    <h1>Formulario RFC</h1>
+
+    <!-- FORMULARIO PRINCIPAL -->
+    <form th:action="@{/rfc/guardar}"
+        th:object="${rfc}"
+        method="post">
+
+
+        <label>Correo Electrónico</label>
+
+<input type="email"
+        th:field="*{correo}"
+        placeholder="correo@empresa.com"
+        required>
+
+        
+        <!-- AREA -->
+        <label>Área Solicitante</label>
+
+        <select th:field="*{area}" required>
+
+            <option value="">Seleccione</option>
+
+            <option th:each="a : ${areas}"
+                    th:value="${a.id}"
+                    th:text="${a.nombre}">
+            </option>
+
+        </select>
+
+        <!-- TIPO CAMBIO -->
+        <label>Tipo Cambio</label>
+
+        <select th:field="*{tipoCambio}" required>
+
+            <option value="">Seleccione</option>
+
+            <option th:each="t : ${tipos}"
+                    th:value="${t.id}"
+                    th:text="${t.nombre}">
+            </option>
+
+        </select>
+
+        <!-- DESCRIPCION -->
+        <label>Descripción</label>
+
+        <textarea th:field="*{descripcion}"
+                  rows="5"></textarea>
+
+        <!-- JUSTIFICACION -->
+        <label>Justificación</label>
+
+        <textarea th:field="*{justificacion}"
+                  rows="5"></textarea>
+
+        <!-- PROCESOS -->
+        <h3>Procesos Afectados</h3>
+
+        <table th:if="${procesos != null}">
+
+            <thead>
+                <tr>
+                    <th>Proceso</th>
+                    <th>Afectación</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="p : ${procesos}">
+
+                    <td th:text="${p.area.nombre}"></td>
+                    <td th:text="${p.afectacion}"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <a href="/proceso-afectado/nuevo"
+           class="btn-mini">
+
+            Agregar Proceso
+        </a>
+
+        <!-- ACTIVOS -->
+        <h3>Activos Afectados</h3>
+
+        <table th:if="${activos != null}">
+
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Activo</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="a : ${activos}">
+
+                    <td th:text="${a.tipoActivo.nombre}"></td>
+                    <td th:text="${a.activo}"></td>
+                    <td th:text="${a.detalleAfectacion}"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <a href="/activo-afectado/nuevo"
+           class="btn-mini">
+
+            Agregar Activo
+        </a>
+
+        <!-- BOTON -->
+        <button type="submit">
+            Guardar RFC
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
